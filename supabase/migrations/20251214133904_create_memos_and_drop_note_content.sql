@@ -1,0 +1,18 @@
+ALTER TABLE public.notes DROP column content;
+
+CREATE TABLE "memos" (
+    "id" SERIAL NOT NULL,
+    "note_id" INTEGER NOT NULL,
+    "content" TEXT NOT NULL,
+    "created_at" TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "memos_pkey" PRIMARY KEY ("id")
+);
+
+ALTER TABLE "memos"
+ADD CONSTRAINT "memos_note_id_fkey"
+FOREIGN KEY ("note_id") REFERENCES "notes"("id")
+ON DELETE CASCADE ON UPDATE CASCADE;
+
+ALTER TABLE public.memos ENABLE ROW LEVEL SECURITY;

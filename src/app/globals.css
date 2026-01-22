@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-secondary-foreground: var(--sidebar-secondary-foreground);
+  --color-sidebar-secondary: var(--sidebar-secondary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --spacing-header: 3.2rem;
+  --spacing-main: calc(100vh - 3.2rem);
+  --spacing-note-header: 3rem;
+  --spacing-note-main: calc(3rem + 1px);
+  --spacing-note: calc(100vh - 3.2rem - 3rem - 1px);
+  --tracking-zero: -0.275rem;
+  --tracking-zero-header: -0.15rem;
+  --color-link: var(--secondary-300);
+  --color-primary-light: var(--primary-light);
+  --color-secondary-light: var(--secondary-light);
+  --color-secondary-300: var(--secondary-300);
+}
+
+/* Theme tokens - easy to edit for developers */
+:root {
+  /* spacing / radii */
+  --radius: 0.625rem;
+
+  /* Fonts - override by next/font classes if present */
+  --font-stack-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --font-stack-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+
+  /* Primary palette */
+  --primary-100: #FAE9ED;
+  --primary-200: #F1BFCA;
+  --primary-300: #D74061;
+  --primary-400: #BE2747;
+  --primary-500: #961e37;
+  --primary-600: #691527;
+  --primary-700: #2A080F;
+
+  /* Secondary */
+  --secondary-100: #E8F5FA;
+  --secondary-200: #BFE4F2;
+  --secondary-300: #40ACD6;
+  --secondary-400: #2894BF;
+  --secondary-500: #1E7296;
+  --secondary-600: #155169;
+  --secondary-700: #081F29;
+
+  /* Accent */
+  --accent-100: #E8FAED;
+  --accent-200: #BFF2CE;
+  --accent-300: #40D66B;
+  --accent-400: #28BF53;
+  --accent-500: #1E9642;
+  --accent-600: #15692D;
+  --accent-700: #082912;
+
+  /* Mono (grayscale) */
+  --mono-100: #FCFCFC;
+  --mono-200: #F2F2F2;
+  --mono-300: #EFEFEF;
+  --mono-400: #D6D6D6;
+  --mono-500: #C9C9C9;
+  --mono-600: #AFAFAF;
+  --mono-700: #7C7C7C;
+  --mono-800: #5B5B5B;
+  --mono-900: #131313;
+
+  /* Mappings used by the UI */
+  --background: var(--mono-200);
+  --foreground: var(--mono-900);
+  --card: var(--mono-100);
+  --card-foreground: var(--mono-900);
+  --popover: var(--mono-100);
+  --popover-foreground: var(--mono-900);
+  --primary: var(--primary-500);
+  --primary-light: var(--primary-400);
+  --primary-foreground: var(--mono-100);
+  --secondary: var(--secondary-500);
+  --secondary-light: var(--secondary-400);
+  --secondary-foreground: var(--mono-100);
+  --muted: var(--mono-400);
+  --muted-foreground: var(--mono-700);
+  --accent: var(--accent-500);
+  --accent-foreground: var(--mono-100);
+  --destructive: #e44a4a;
+  --border: var(--primary-400);
+  --input: var(--mono-900);
+  --ring: var(--primary-300);
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-secondary: var(--secondary-500);
+  --sidebar-secondary-foreground: var(--secondary-foreground);
+  --sidebar-accent: var(--accent-500);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+/* Dark mode overrides - toggle .dark on <html> to activate */
+.dark {
+  --background: var(--mono-900);
+  --foreground: var(--mono-100);
+  --card: var(--mono-800);
+  --card-foreground: var(--mono-100);
+  --popover: var(--mono-800);
+  --popover-foreground: var(--mono-100);
+  --primary: var(--primary-400);
+  --primary-light: var(--primary-600);
+  --primary-foreground: var(--mono-100);
+  --secondary: var(--secondary-400);
+  --secondary-light: var(--secondary-600);
+  --secondary-foreground: var(--mono-100);
+  --muted: var(--mono-700);
+  --muted-foreground: var(--mono-600);
+  --accent: var(--accent-600);
+  --accent-foreground: var(--mono-100);
+  --destructive: #b84b4b;
+  --border: var(--mono-800);
+  --input: var(--mono-700);
+  --ring: var(--primary-400);
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary-400);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-secondary: var(--secondary-600);
+  --sidebar-secondary-foreground: var(--secondary-foreground);
+  --sidebar-accent: var(--accent-600);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari 対応 */
+  }
+  -ms-overflow-style: none; /* IE, Edge 対応 */
+  scrollbar-width: none; /* Firefox 対応 */
+}
+
+.react-markdown:not(pre) > code, p > code {
+  background-color: var(--color-gray-800);
+  color: var(--color-gray-100);
+  display: inline;
+  padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
+  margin: 0 calc(var(--spacing) * 1);
+  border-radius: 0.25rem;
+}

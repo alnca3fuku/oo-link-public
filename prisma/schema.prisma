@@ -1,0 +1,137 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "./generated/prisma"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+  runtime                = "nodejs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Profile {
+  id          String   @id @db.Uuid
+  displayName String   @map("display_name") @db.VarChar(64)
+  isAdmin     Boolean  @default(false) @map("is_admin") @db.Boolean
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  chatHistories ChatHistory[]
+  notes         Note[]
+  chatApps      ChatApp[]
+
+  @@map("profiles")
+}
+
+model ChatHistory {
+  id        String   @id @default(dbgenerated("extensions.uuid_generate_v4()")) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  label     String   @db.VarChar(128)
+  chatAppId Int?     @map("chat_app_id") @db.Integer
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  user     Profile              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chatApp  ChatApp?             @relation(fields: [chatAppId], references: [id], onDelete: SetNull)
+  messages ChatHistoryMessage[]
+
+  @@map("chat_histories")
+}
+
+model ChatHistoryMessage {
+  id            String   @id @default(dbgenerated("extensions.uuid_generate_v4()")) @db.Uuid
+  historyId     String   @map("history_id") @db.Uuid
+  ioType        String   @map("io_type") @db.VarChar(6)
+  content       String?  @db.Text
+  fullContent   String?  @map("full_content") @db.Text
+  finishReason  String?  @map("finish_reason") @db.Text
+  modelId       Int?     @map("model_id") @db.Integer
+  modelName     String?  @map("model_name") @db.Text
+  usageMetadata Json     @default(dbgenerated("'{}'::jsonb")) @map("usage_metadata")
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt     DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  history ChatHistory @relation(fields: [historyId], references: [id], onDelete: Cascade)
+  model   GenAIModel? @relation(fields: [modelId], references: [id], onDelete: SetNull)
+
+  @@map("chat_history_messages")
+}
+
+model Note {
+  id        Int      @id @default(autoincrement())
+  userId    String   @map("user_id") @db.Uuid
+  title     String   @db.VarChar(256)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  user  Profile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  memos Memo[]
+
+  @@map("notes")
+}
+
+model Memo {
+  id        Int      @id @default(autoincrement())
+  noteId    Int      @map("note_id")
+  content   String   @db.Text
+  sort      Int      @db.Integer
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  @@map("memos")
+}
+
+model GenAIModel {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.Text
+  description String?  @db.Text
+  serviceName String   @map("service_name") @db.VarChar(20)
+  tool        Json     @default(dbgenerated("'{\"tools\": []}'::jsonb"))
+  sort        Int      @db.Integer
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  settings            GenAIModelSetting[]
+  chatHistoryMessages ChatHistoryMessage[]
+
+  @@map("gen_ai_models")
+}
+
+model GenAIModelSetting {
+  id                     Int      @id @default(autoincrement())
+  name                   String   @db.Text
+  description            String?  @db.Text
+  modelId                Int?     @map("model_id") @db.Integer
+  oaiMaxCompletionTokens Int?     @map("oai_max_completion_tokens") @db.Integer
+  oaiIsReasoning         Boolean? @map("oai_is_reasoning") @db.Boolean
+  oaiReasoningEffort     String?  @map("oai_reasoning_effort") @db.Text
+  oaiReasoningSummary    String?  @map("oai_reasoning_summary") @db.Text
+  oaiVerbosity           String?  @map("oai_verbosity") @db.Text
+  createdAt              DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt              DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  model GenAIModel? @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@map("gen_ai_model_settings")
+}
+
+model ChatApp {
+  id             Int      @id @default(autoincrement())
+  name           String   @db.Text
+  description    String?  @db.Text
+  promptPersona  String   @map("prompt_persona") @db.Text
+  promptTemplate String   @map("prompt_template") @db.Text
+  isPublic       Boolean  @default(false) @map("is_public") @db.Boolean
+  sort           Int      @db.Integer
+  createdBy      String?  @map("created_by") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  createdByUser Profile?      @relation(fields: [createdBy], references: [id], onDelete: Cascade)
+  chatHistories ChatHistory[]
+
+  @@map("chat_apps")
+}
